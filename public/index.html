@@ -1,0 +1,101 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SF6 Data Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+
+    <main class="container">
+      <header class="hero">
+        <p class="eyebrow">Street Fighter 6 Companion</p>
+        <h1>SF6 Data Hub</h1>
+        <p>帧数、动图、连段、版本更新、Liquipedia 赛事与玩家段位一站查看。</p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-title-row">
+          <h2>角色帧数与演示</h2>
+          <div id="characterTabs" class="tabs"></div>
+        </div>
+        <p id="frameSourceInfo" class="muted"></p>
+
+        <div class="frame-layout">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>分类</th>
+                  <th>招式</th>
+                  <th>输入</th>
+                  <th>Startup</th>
+                  <th>Active</th>
+                  <th>Recovery</th>
+                  <th>On Hit</th>
+                  <th>On Block</th>
+                  <th>官方原始帧数据</th>
+                  <th>查看动图</th>
+                </tr>
+              </thead>
+              <tbody id="frameTableBody"></tbody>
+            </table>
+          </div>
+
+          <aside class="gif-preview">
+            <img id="moveGif" alt="Move GIF Preview" />
+            <p id="moveName">请选择一个角色与招式</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title-row">
+          <h2>角色连段</h2>
+          <p id="comboCharacter" class="muted"></p>
+        </div>
+        <div id="comboList" class="combo-grid"></div>
+      </section>
+
+      <section class="grid-2">
+        <article class="panel">
+          <div class="panel-title-row">
+            <h2>最新版本更新</h2>
+            <button id="refreshPatch" class="ghost-btn">刷新</button>
+          </div>
+          <div id="patchCard" class="info-card"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-title-row">
+            <h2>Liquipedia 最新比赛</h2>
+            <button id="refreshTournament" class="ghost-btn">刷新</button>
+          </div>
+          <ul id="tournamentList" class="event-list"></ul>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title-row">
+          <h2>通过用户码查询段位/LP</h2>
+        </div>
+        <form id="playerForm" class="player-form">
+          <input id="playerCodeInput" placeholder="例如 A1B2C3" maxlength="16" required />
+          <button type="submit">查询</button>
+        </form>
+        <div id="playerResult" class="info-card"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

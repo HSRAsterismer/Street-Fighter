@@ -1,0 +1,19 @@
+﻿{
+  "name": "sf6-companion-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Street Fighter 6 companion app with frame data, combos, patch notes, tournaments, and rank lookup",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "check": "node --check server/index.js",
+    "sync:frames": "node scripts/sync-capcom-frame-data.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
